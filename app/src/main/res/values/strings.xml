@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Spendly</string>
+
+    <string name="cat_food">Food</string>
+    <string name="cat_transport">Transport</string>
+    <string name="cat_study">Study</string>
+    <string name="cat_fun">Fun</string>
+    <string name="cat_other">Other</string>
+
+    <string name="add_expense">Add Expense</string>
+    <string name="delete_expense">Delete expense</string>
+    <string name="month_total">This Month</string>
+    <string name="month_total_desc">Total expenses for this month</string>
+    <string name="by_category">By Category</string>
+    <string name="recent_expenses">Recent Expenses</string>
+    <string name="empty_message">No expenses yet. Tap + to add your first expense.</string>
+    <string name="expense_deleted">Expense deleted</string>
+    <string name="undo">Undo</string>
+    <string name="switch_to_dark">Switch to dark mode</string>
+    <string name="switch_to_light">Switch to light mode</string>
+    <string name="switch_language">Switch language</string>
+    <string name="language_button_label">ខ្មែរ</string>
+    <string name="money_usd">$%1$.2f</string>
+    <string name="money_khr">៛%1$,.0f</string>
+    <string name="totals_separator"> + </string>
+    <string name="dark_mode">Dark mode</string>
+    <string name="light_mode">Light mode</string>
+</resources>

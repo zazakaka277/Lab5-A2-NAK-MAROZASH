@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Spendly</string>
+
+    <string name="cat_food">អាហារ</string>
+    <string name="cat_transport">ការដឹកជញ្ជូន</string>
+    <string name="cat_study">ការសិក្សា</string>
+    <string name="cat_fun">ការកម្សាន្ត</string>
+    <string name="cat_other">ផ្សេងៗ</string>
+
+    <string name="add_expense">បន្ថែមចំណាយ</string>
+    <string name="delete_expense">លុបចំណាយ</string>
+    <string name="month_total">ខែនេះ</string>
+    <string name="month_total_desc">ចំណាយសរុបសម្រាប់ខែនេះ</string>
+    <string name="by_category">តាមប្រភេទ</string>
+    <string name="recent_expenses">ចំណាយថ្មីៗ</string>
+    <string name="empty_message">មិនទាន់មានចំណាយនៅឡើយទេ។ ចុច + ដើម្បីបន្ថែមចំណាយដំបូងរបស់អ្នក។</string>
+    <string name="expense_deleted">បានលុបចំណាយ</string>
+    <string name="undo">ត្រឡប់វិញ</string>
+    <string name="switch_to_dark">ប្តូរទៅរបៀបងងឹត</string>
+    <string name="switch_to_light">ប្តូរទៅរបៀបភ្លឺ</string>
+    <string name="switch_language">ប្តូរភាសា</string>
+    <string name="language_button_label">English</string>
+    <string name="money_usd">$%1$.2f</string>
+    <string name="money_khr">៛%1$,.0f</string>
+    <string name="totals_separator"> + </string>
+    <string name="dark_mode">របៀបងងឹត</string>
+    <string name="light_mode">របៀបភ្លឺ</string>
+</resources>
