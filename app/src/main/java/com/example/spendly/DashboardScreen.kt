@@ -1,6 +1,14 @@
 package com.example.spendly
 
+import android.provider.Settings
 import androidx.annotation.StringRes
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.material3.FilterChip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -38,7 +46,6 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -51,7 +58,7 @@ import java.time.YearMonth
 const val TAG = "Spendly"
 
 @StringRes
-private fun categoryLabel(key: String): Int = when (key) {
+fun categoryLabel(key: String): Int = when (key) {
     "food" -> R.string.cat_food
     "transport" -> R.string.cat_transport
     "study" -> R.string.cat_study
@@ -59,7 +66,7 @@ private fun categoryLabel(key: String): Int = when (key) {
     else -> R.string.cat_other
 }
 
-private fun formatMoney(amount: Double, currency: String, usdFmt: String, khrFmt: String): String =
+fun formatMoney(amount: Double, currency: String, usdFmt: String, khrFmt: String): String =
     if (currency == "USD") usdFmt.format(amount) else khrFmt.format(amount)
 
 // Mixed currencies: one total per currency, e.g. "$12.50 + ៛20,000"
@@ -74,7 +81,10 @@ private fun formatTotals(list: List<Expense>, usdFmt: String, khrFmt: String, se
 fun DashboardScreen(
     expenses: List<Expense>,
     snackbarHostState: SnackbarHostState,
+    selectedCategory: String,
+    onSelectCategory: (String) -> Unit,
     onAdd: () -> Unit,
+    onOpen: (Expense) -> Unit,
     onDelete: (Expense) -> Unit,
     darkTheme: Boolean,
     onToggleTheme: () -> Unit,
@@ -85,14 +95,15 @@ fun DashboardScreen(
     val usdFmt = stringResource(R.string.money_usd)
     val khrFmt = stringResource(R.string.money_khr)
     val sep = stringResource(R.string.totals_separator)
+    // Plain vals again: the filtered list and the total are recomputed from the list + the chosen filter.
+    val filtered =
+        if (selectedCategory == FILTER_ALL) expenses else expenses.filter { it.category == selectedCategory }
+    val totalKhr = filtered.sumOf { it.toKhr() }
+
     val thisMonth = YearMonth.now()
     val monthList = expenses.filter { YearMonth.from(it.date) == thisMonth }
-    val monthTotal = formatTotals(monthList, usdFmt, khrFmt, sep)
     val byCategory = monthList.groupBy { it.category }
         .map { (cat, items) -> cat to formatTotals(items, usdFmt, khrFmt, sep) }
-
-    // Changes far less often than the list itself
-    val isEmpty by remember(expenses) { derivedStateOf { expenses.isEmpty() } }
 
     Scaffold(
         modifier = modifier,
@@ -138,12 +149,26 @@ fun DashboardScreen(
                 }
             }
             item {
-                SectionCard(stringResource(R.string.month_total)) {
+                // Part 4 + 5: filter chips (D9)
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.space_sm))) {
+                    items(listOf(FILTER_ALL) + CATEGORY_KEYS) { key ->
+                        FilterChip(
+                            selected = selectedCategory == key,
+                            onClick = { onSelectCategory(key) },
+                            label = {
+                                Text(stringResource(if (key == FILTER_ALL) R.string.filter_all else categoryLabel(key)))
+                            }
+                        )
+                    }
+                }
+            }
+            item {
+                SectionCard(stringResource(R.string.total_label)) {
                     Text(
-                        stringResource(R.string.month_total_desc),
+                        stringResource(R.string.total_desc),
                         style = MaterialTheme.typography.bodySmall
                     )
-                    Text(monthTotal, style = MaterialTheme.typography.headlineMedium)
+                    AnimatedTotal(totalKhr, khrFmt)
                 }
             }
             item {
@@ -164,22 +189,36 @@ fun DashboardScreen(
             }
             item {
                 SectionCard(stringResource(R.string.recent_expenses)) {
-                    if (isEmpty) {
+                    if (filtered.isEmpty()) {
                         Text(
-                            stringResource(R.string.empty_message),
+                            stringResource(if (expenses.isEmpty()) R.string.empty_message else R.string.empty_filtered),
                             style = MaterialTheme.typography.bodyMedium,
                             fontStyle = FontStyle.Italic
                         )
                     }
                 }
             }
-            if (!isEmpty) {
-                items(expenses.sortedByDescending { it.date }, key = { it.id }) { e ->
-                    ExpenseRow(e, usdFmt, khrFmt, onDelete = { onDelete(e) })
-                }
+            items(filtered.sortedByDescending { it.date }, key = { it.id }) { e ->
+                ExpenseRow(e, usdFmt, khrFmt, onClick = { onOpen(e) }, onDelete = { onDelete(e) })
             }
         }
     }
+}
+
+// The number counts up to its new value in about half a second.
+// If "Remove animations" is on (animator scale 0), it changes at once.
+@Composable
+private fun AnimatedTotal(totalKhr: Double, khrFmt: String) {
+    val context = LocalContext.current
+    val animationsOff = remember(totalKhr) {
+        Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+    }
+    val shown by animateFloatAsState(
+        targetValue = totalKhr.toFloat(),
+        animationSpec = if (animationsOff) snap() else tween(durationMillis = 500),
+        label = "total"
+    )
+    Text(khrFmt.format(shown.toDouble()), style = MaterialTheme.typography.headlineMedium)
 }
 
 @Composable
@@ -200,10 +239,16 @@ private fun SectionCard(title: String, content: @Composable ColumnScope.() -> Un
 }
 
 @Composable
-private fun ExpenseRow(e: Expense, usdFmt: String, khrFmt: String, onDelete: () -> Unit) {
+private fun ExpenseRow(
+    e: Expense,
+    usdFmt: String,
+    khrFmt: String,
+    onClick: () -> Unit,
+    onDelete: () -> Unit
+) {
     val label = stringResource(categoryLabel(e.category))
     Row(
-        Modifier.fillMaxWidth(),
+        Modifier.fillMaxWidth().clickable(onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.space_md))
     ) {

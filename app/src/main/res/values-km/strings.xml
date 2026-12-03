@@ -26,4 +26,35 @@
     <string name="totals_separator"> + </string>
     <string name="dark_mode">របៀបងងឹត</string>
     <string name="light_mode">របៀបភ្លឺ</string>
+
+    <!-- Lab 5 -->
+    <string name="detail_title">ព័ត៌មានលម្អិតចំណាយ</string>
+    <string name="edit">កែប្រែ</string>
+    <string name="edit_expense">កែប្រែចំណាយ</string>
+    <string name="delete">លុប</string>
+    <string name="cancel">បោះបង់</string>
+    <string name="delete_confirm_title">លុបចំណាយនេះ?</string>
+    <string name="delete_confirm_msg">ចំណាយនេះនឹងត្រូវបានលុបចេញ។</string>
+    <string name="save">រក្សាទុក</string>
+    <string name="back">ថយក្រោយ</string>
+    <string name="amount">ចំនួនទឹកប្រាក់</string>
+    <string name="currency">រូបិយប័ណ្ណ</string>
+    <string name="category">ប្រភេទ</string>
+    <string name="date">កាលបរិច្ឆេទ</string>
+    <string name="remark">កំណត់សម្គាល់</string>
+    <string name="pick_date">ជ្រើសរើសកាលបរិច្ឆេទ</string>
+    <string name="ok">យល់ព្រម</string>
+    <string name="no_remark">—</string>
+    <string name="err_amount">សូមបញ្ចូលចំនួនច្រើនជាង 0</string>
+    <string name="err_category">សូមជ្រើសរើសប្រភេទ</string>
+    <string name="err_remark">សូមប្រើ ៦០ តួអក្សរ ឬតិចជាងនេះ</string>
+    <string name="discard_title">បោះបង់ការផ្លាស់ប្ដូរ?</string>
+    <string name="keep_editing">បន្តកែប្រែ</string>
+    <string name="discard">បោះបង់</string>
+    <string name="expense_saved">បានរក្សាទុកចំណាយ</string>
+    <string name="not_found">រកមិនឃើញចំណាយ</string>
+    <string name="filter_all">ទាំងអស់</string>
+    <string name="total_label">សរុប</string>
+    <string name="total_desc">ចំណាយសរុបដែលបង្ហាញ (1 USD = ៛4,000)</string>
+    <string name="empty_filtered">គ្មានចំណាយក្នុងប្រភេទនេះទេ។</string>
 </resources>

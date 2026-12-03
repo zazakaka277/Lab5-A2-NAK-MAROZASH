@@ -26,4 +26,35 @@
     <string name="totals_separator"> + </string>
     <string name="dark_mode">Dark mode</string>
     <string name="light_mode">Light mode</string>
+
+    <!-- Lab 5 -->
+    <string name="detail_title">Expense detail</string>
+    <string name="edit">Edit</string>
+    <string name="edit_expense">Edit Expense</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete_confirm_title">Delete this expense?</string>
+    <string name="delete_confirm_msg">This expense will be removed.</string>
+    <string name="save">Save</string>
+    <string name="back">Back</string>
+    <string name="amount">Amount</string>
+    <string name="currency">Currency</string>
+    <string name="category">Category</string>
+    <string name="date">Date</string>
+    <string name="remark">Remark</string>
+    <string name="pick_date">Pick a date</string>
+    <string name="ok">OK</string>
+    <string name="no_remark">—</string>
+    <string name="err_amount">Enter an amount more than 0</string>
+    <string name="err_category">Choose a category</string>
+    <string name="err_remark">Use 60 characters or fewer</string>
+    <string name="discard_title">Discard changes?</string>
+    <string name="keep_editing">Keep editing</string>
+    <string name="discard">Discard</string>
+    <string name="expense_saved">Expense saved</string>
+    <string name="not_found">Expense not found</string>
+    <string name="filter_all">All</string>
+    <string name="total_label">Total</string>
+    <string name="total_desc">Total of the expenses shown (1 USD = ៛4,000)</string>
+    <string name="empty_filtered">No expenses in this category.</string>
 </resources>
